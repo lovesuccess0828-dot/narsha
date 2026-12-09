@@ -392,7 +392,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  if(!/^01[016789]\d{7,8}$/.test(p.replace(/-/g,''))){ok.textContent='연락받을 번호를 010-0000-0000 처럼 적어 주세요.';return}
  if(!document.getElementById('agree').checked){ok.textContent='번호를 받는 것에 동의해 주세요.';return}
  const n=new Date(),z=x=>String(x).padStart(2,'0');
- const data={종류:'홈페이지 상담 신청','아이 학년':g,'궁금한 내용':picks.join(', '),연락처:p,시각:`${n.getFullYear()}-${z(n.getMonth()+1)}-${z(n.getDate())} ${z(n.getHours())}:${z(n.getMinutes())}`};
+ const data={종류:'홈페이지 상담 신청',학년:g,'궁금한 내용':picks.join(', '),'보호자 연락처':p,시각:`${n.getFullYear()}-${z(n.getMonth()+1)}-${z(n.getDate())} ${z(n.getHours())}:${z(n.getMinutes())}`};
  const b=f.querySelector('button');b.disabled=true;b.textContent='보내는 중…';
  try{await fetch(SEND_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(data)});
   ok.textContent='접수되었어요. 관장님이 수업 뒤 확인하고 연락드릴게요.';b.textContent='접수 완료';
