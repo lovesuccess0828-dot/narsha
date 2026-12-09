@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나르샤 통합 접수</title>
+<meta name="claude:search" content="태권도장 학부모용 통합 접수 페이지. 상담 문의, 체험 수업, 방학 특강, 점핑클럽, 행사 참가를 버튼으로 골라 신청서를 작성하고 수업 시간표를 본다. 세이지 초록과 복숭앗빛 피치, 얇은 금색 선, 수업 사진이 들어간 밝고 차분한 모바일 화면으로, 접수 창구나 신청서 모음 같은 페이지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* VOICE: 홈페이지 E안 '봄 정원'과 같은 말투 — 밝고 차분하게, 학부모께 정중히
+   IDEA: 봄 정원 같은 도장 안내 데스크 — 수업 사진 세 장과 피치빛 햇살
+   PICTURE: 첫 화면 사진 모음(발차기·몸풀기·줄넘기), 둥근 모서리와 은은한 빛
+   COLOUR and TYPE: 세이지 #7FB5A6 · 피치 #F4B7A0 · 청록 버튼 #2E6F66 · 금색 실선 #C9A45C / Pretendard 800 제목
+   LAYOUT: 560px 한 줄 기둥, 위 로고줄 → 제목 → 사진 → 메뉴 카드, 신청서는 둥근 카드 */
+:root{color-scheme:light;
+ --ink:#1E302C;--sub:#53665F;--mute:#7C8D87;--sage:#7FB5A6;--tint:#EEF5F2;--peach:#F4B7A0;--peach2:#F9D3C4;--ptint:#FDF1EC;
+ --teal:#2E6F66;--teal2:#245952;--gold:#C9A45C;--line:#DCE7E2;--jump:#B8603F;
+ --shadow:0 1px 2px rgba(30,48,44,.04),0 14px 40px -18px rgba(30,48,44,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 Pretendard,"Pretendard Variable","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;width:640px;height:640px;right:-260px;top:-300px;border-radius:50%;background:radial-gradient(closest-side,rgba(249,211,196,.7),rgba(253,241,236,.35) 45%,rgba(238,245,242,0) 75%);pointer-events:none;z-index:-1}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px 44px}
+h1,h2{font-weight:800;line-height:1.22;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,8.4vw,42px)}h1 em{font-style:normal;color:var(--teal)}
+h2{font-size:clamp(26px,6.6vw,32px)}
+.top{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);margin:0 -20px;padding-inline:20px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em;min-height:44px}
+.logo i{width:36px;height:36px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--gold);flex:none}
+.logo small{display:block;font-size:13px;font-weight:700;color:var(--teal);letter-spacing:-.01em;line-height:1.2;margin-top:2px}
+.kicker{display:inline-flex;align-items:center;gap:12px;color:var(--teal);font-weight:700;font-size:14px;letter-spacing:.08em;margin:30px 0 14px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+.intro{color:var(--sub);margin:14px 0 0}
+.photos{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:10px;height:clamp(260px,72vw,360px);margin:26px 0 0}
+.ph{position:relative;margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,#EEF5F2,#BFDDD3 55%,#7FB5A6)}
+.ph.tall{grid-row:span 2;background:linear-gradient(165deg,#FDF1EC,#F9D3C4 38%,#E9C3B0 62%,#A9CFC3)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(30,48,44,.18))}
+.ph figcaption{position:absolute;left:10px;bottom:10px;z-index:1;font-size:12px;font-weight:600;background:rgba(255,255,255,.86);padding:4px 10px;border-radius:999px}
+.say{margin:22px 0 0;padding:14px 18px;border-radius:14px;background:var(--ptint);color:var(--ink);font-weight:600;font-size:16px;text-align:center}
+.say small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.ask{margin:38px 0 16px}.ask p{margin:8px 0 0;color:var(--sub)}
+.menu{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:520px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mbtn{display:flex;align-items:center;gap:14px;min-height:82px;padding:18px 20px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:border-color .2s,background .2s}
+.mbtn:hover{border-color:var(--peach);background:var(--ptint)}
+.mbtn b{display:block;font-size:19px;font-weight:700}.mbtn small{display:block;color:var(--sub);font-size:14px;line-height:1.45;margin-top:3px}
+.mbtn .go{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;background:var(--ptint);display:grid;place-items:center;color:var(--teal);font-size:16px;font-weight:700}
+.mbtn.main{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 12px 26px -14px rgba(46,111,102,.75)}
+.mbtn.main:hover{background:var(--teal2)}.mbtn.main small{color:#d6ebe5}.mbtn.main .go{background:rgba(255,255,255,.16);color:#fff}
+.menu .gap{grid-column:1/-1;height:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--peach);outline-offset:3px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:16px 0 6px;color:var(--teal);text-decoration:none;font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 22px;margin-top:6px;box-shadow:var(--shadow)}
+.lead{color:var(--sub);margin:12px 0 4px}
+.note{background:var(--ptint);border-radius:12px;padding:12px 14px;margin:16px 0 4px;font-size:16px;font-weight:600}
+.f{margin-top:24px}.f>label,.f>.lb{display:block;font-weight:700;margin-bottom:9px}
+.req{color:var(--teal);font-weight:600;font-size:14px;margin-left:6px;white-space:nowrap}
+input[type=text],input[type=tel],input[type=date],input[type=number],select,textarea{width:100%;min-height:52px;padding:12px 14px;font:inherit;font-size:17px;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--sage);background:#fff}
+textarea{min-height:110px;resize:vertical}
+.hint{font-size:14px;color:var(--sub);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid #BFD3CC;border-radius:999px;background:#fff;font-size:16px}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:28px;padding:16px;border-radius:14px;background:var(--tint);font-size:15px;line-height:1.55;cursor:pointer}
+.agree input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--teal)}
+.submit{width:100%;min-height:58px;margin-top:22px;border:0;border-radius:999px;background:var(--teal);color:#fff;font:inherit;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px -12px rgba(46,111,102,.7)}
+.submit:hover{background:var(--teal2)}.submit:disabled{opacity:.6}
+.err{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdeeee;color:#9b2c2c;font-size:16px}
+.result{display:none}
+.result .box{border:1px solid var(--peach);background:var(--ptint);border-radius:14px;padding:16px;margin-top:4px}
+.result .box.ok{border-color:var(--sage);background:var(--tint)}
+.sum{list-style:none;padding:0;margin:14px 0 0}.sum li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.sum li span:first-child{flex:0 0 6.5em;color:var(--sub)}.sum li span:last-child{white-space:pre-wrap;overflow-wrap:anywhere}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;margin-top:16px;border:1px solid #BFD3CC;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.ghost:hover{border-color:var(--peach);background:var(--ptint)}
+.times{list-style:none;padding:0;margin:20px 0 0}
+.times li{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:baseline;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.times .t{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--teal);line-height:1}
+.times .j .t{color:var(--jump)}
+.times .n b{display:block;font-size:18px}.times .n small{color:var(--sub);font-size:14px}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:var(--sub);font-size:14px}
+footer .en{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--mute)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.view{animation:in .4s ease}@keyframes in{from{transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="./"><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c4-1.2 7-1.2 9 .8s5 2 9 0" stroke="#F4B7A0" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="8.5" r="2.8" fill="#fff"/></svg></i><span>나르샤 태권도장<small>&amp; 점핑클럽 음악 줄넘기</small></span></a>
+</header>
+
+<section class="view" id="home">
+  <p class="kicker">온라인 접수</p>
+  <h1>무엇을 <em>도와드릴까요?</em></h1>
+  <p class="intro">상담, 체험 수업, 특강과 행사 신청을 한곳에서 받아요. 관장님과 선생님이 직접 확인하고 연락드려요.</p>
+  <div class="photos">
+    <figure class="ph tall"><img src="photos/tall.jpg" alt="벚꽃 앞에서 웃는 아이" style="object-position:50% 35%"><figcaption>봄 나들이</figcaption></figure>
+    <figure class="ph"><img src="photos/jump.jpg" alt="줄넘기하는 아이" style="object-position:50% 30%"><figcaption>줄넘기 수업</figcaption></figure>
+    <figure class="ph"><img src="photos/run.jpg" alt="도장에서 달리는 아이" style="object-position:50% 30%"><figcaption>즐거운 수업</figcaption></figure>
+  </div>
+  <p class="say">누구나 될 수 있지만, 아무나 될 수 없습니다<small>나르샤 태권도장이 아이들에게 늘 하는 말</small></p>
+  <div class="ask">
+    <h2>원하시는 항목을 골라 주세요</h2>
+    <p>누르면 바로 신청서가 열려요.</p>
+  </div>
+  <nav class="menu" id="menu"></nav>
+</section>
+
+<section class="view" id="page" hidden>
+  <a class="back" href="#">← 다른 항목 선택</a>
+  <div class="panel">
+    <h2 id="pTitle"></h2>
+    <p class="lead" id="pLead"></p>
+    <div id="pNote" class="note" hidden></div>
+    <form id="form" novalidate>
+      <div id="fields"></div>
+      <label class="agree"><input type="checkbox" id="agree"><span><b>개인정보 수집에 동의해요</b><span class="req">(필수)</span><br>보내 주신 이름과 연락처는 상담·신청 연락에만 쓰고, 목적이 끝나면 지웁니다.</span></label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="submit" id="send" type="submit">신청하기</button>
+    </form>
+    <div id="times"></div>
+    <div class="result" id="result">
+      <div class="box" id="rBox"><b id="rHead"></b><p id="rText" style="margin:6px 0 0"></p></div>
+      <ul class="sum" id="sum"></ul>
+      <button class="ghost" type="button" id="edit">내용 고치기</button> <a class="ghost" href="#">처음 화면으로</a>
+    </div>
+  </div>
+</section>
+
+<footer><p class="en">NARSHA TAEKWONDO</p>나르샤 태권도장 &amp; 점핑클럽 음악 줄넘기<br>관장님과 선생님이 직접 확인하고 연락드려요</footer>
+</div>
+
+<script>
+{
+// 신청서를 받을 곳(구글 시트 웹앱 주소)을 여기에 넣으면 실제로 접수됩니다. 비어 있으면 미리보기로만 동작해요.
+const SEND_URL = "https://script.google.com/macros/s/AKfycbwnQ1DffbkFqtoQ1mPTVq405xQMqHg8RbfTJ45duv6-8qV5Dl7UEl5u6201YPOFZA/exec";
+
+const GRADES = ["유치부 5세","유치부 6세","유치부 7세","초1","초2","초3","초4","초5","초6"];
+const name = {id:"child",label:"아이 이름",type:"text",req:true,ph:"예) 홍길동"};
+const grade = {id:"grade",label:"학년",type:"select",opts:GRADES,req:true};
+const phone = {id:"phone",label:"보호자 연락처",type:"tel",req:true,ph:"010-0000-0000",hint:"숫자만 적어도 괜찮아요."};
+const car = {id:"car",label:"차량",type:"chips",opts:["타고 싶어요","안 타요"]};
+const memo = (l)=>({id:"memo",label:l,type:"area",ph:"편하게 적어 주세요."});
+
+const PAGES = [
+  {key:"inquiry",title:"상담 문의",desc:"수련·등록, 수련비, 차량 등 궁금한 점",main:true,
+   lead:"궁금하신 내용을 남겨 주시면 확인하고 바로 연락드릴게요.",
+   fields:[{id:"kind",label:"문의 종류",type:"chips",opts:["수련·등록","수련비·결제","차량","기타"],req:true},name,grade,phone,{...memo("문의 내용"),req:true}]},
+  {key:"trial",title:"체험 수업 신청",desc:"처음 오시는 아이, 한 번 먼저 해 봐요",main:true,
+   lead:"원하시는 반과 날짜를 골라 주세요. 확인 후 체험 날짜를 정해 연락드릴게요.",
+   fields:[name,grade,phone,
+    {id:"class",label:"원하는 반",type:"chips",req:true,opts:["1부 14:10","2부 15:10","3부 16:10","4부 18:10","5부 20:10","점핑클럽 17:10","점핑클럽 19:10"]},
+    {id:"date",label:"체험 희망 날짜",type:"date",hint:"확인 후 날짜를 정해 연락드려요."},car,memo("하고 싶은 말")]},
+  {key:"winter",title:"겨울방학 특강 신청",desc:"방학 동안 오전·오후 특강",
+   lead:"방학에만 열리는 특강이에요. 수련비는 상담 때 안내드려요.",
+   note:"방학 기간 12/24~1/24 · 신청 마감 12월 15일",
+   fields:[name,grade,phone,
+    {id:"class",label:"반 선택",type:"chips",req:true,opts:["초등 10:00~10:50","유치부 13:10~14:00"]},
+    {id:"member",label:"재원 여부",type:"chips",req:true,opts:["지금 다니고 있어요","새로 와요"]},{...car,label:"차량 (초등반만 운행)"},memo("하고 싶은 말")]},
+  {key:"jumping",title:"점핑클럽 신청",desc:"음악에 맞춰 뛰는 줄넘기 수업",
+   lead:"음악에 맞춰 뛰는 줄넘기 수업이에요. 수련비는 상담 때 안내드려요.",
+   fields:[name,grade,phone,
+    {id:"freq",label:"주 몇 회",type:"chips",req:true,opts:["주 2·3회","주 4·5회"]},
+    {id:"time",label:"시간",type:"chips",req:true,opts:["17:10","19:10"]},{id:"member",label:"재원 여부",type:"chips",opts:["태권도 다니고 있어요","새로 와요"]},car,memo("하고 싶은 말")]},
+  {key:"event",title:"행사 참가 신청",desc:"공개심사, 대회, 파티 참가",
+   lead:"참가하실 행사와 오시는 가족 수를 알려 주세요.",
+   fields:[{id:"eventName",label:"행사",type:"chips",req:true,opts:["12월 가족 행복 공개심사","왕대회","크리스마스 파티","기타"]},
+    name,grade,{id:"people",label:"함께 오는 가족 수 (아이 빼고)",type:"number",ph:"예) 2"},phone,memo("하고 싶은 말")]},
+  {key:"timetable",title:"수업 시간표",desc:"정규반·점핑클럽 시작 시각",
+   lead:"모든 수업은 매시 10분에 시작해요. 학교 끝나고 바로 올 수 있어요.",times:true}
+];
+const TIMES = [["14:10","1부","정규 수업"],["15:10","2부","정규 수업"],["16:10","3부","정규 수업"],["17:10","점핑클럽","음악 줄넘기",1],["18:10","4부","정규 수업"],["19:10","점핑클럽","음악 줄넘기",1],["20:10","5부","정규 수업"]];
+
+const $ = (id)=>document.getElementById(id);
+const el = (tag,props={},kids=[])=>{const e=document.createElement(tag);Object.assign(e,props);for(const k of [].concat(kids))e.append(k);return e};
+
+// 메뉴 그리기
+for(const p of PAGES){
+  if(p.key==="winter")$("menu").append(el("div",{className:"gap"}));
+  const a = el("a",{href:"#"+p.key,className:"mbtn"+(p.main?" main":"")});
+  a.append(el("span",{},[el("b",{textContent:p.title}),el("small",{textContent:p.desc})]),el("span",{className:"go",textContent:"›"}));
+  $("menu").append(a);
+}
+
+let cur = null;
+function field(f){
+  const box = el("div",{className:"f"});
+  const req = f.req ? el("span",{className:"req",textContent:"(필수)"}) : "";
+  if(f.type==="chips"){
+    box.setAttribute("role","radiogroup");
+    box.append(el("div",{className:"lb"},[f.label,req]));
+    const wrap = el("div",{className:"chips"});
+    f.opts.forEach((o,i)=>{const inp=el("input",{type:"radio",name:f.id,value:o,id:f.id+"_"+i});
+      wrap.append(el("label",{className:"chip"},[inp,el("span",{textContent:o})]))});
+    box.append(wrap);
+  }else{
+    box.append(el("label",{htmlFor:"f_"+f.id},[f.label,req]));
+    let inp;
+    if(f.type==="select"){inp=el("select",{id:"f_"+f.id,name:f.id});inp.append(el("option",{value:"",textContent:"골라 주세요"}));for(const o of f.opts)inp.append(el("option",{value:o,textContent:o}))}
+    else if(f.type==="area"){inp=el("textarea",{id:"f_"+f.id,name:f.id,placeholder:f.ph||""})}
+    else{inp=el("input",{id:"f_"+f.id,name:f.id,type:f.type,placeholder:f.ph||""});
+      if(f.type==="tel"){inp.inputMode="tel";inp.autocomplete="tel"}
+      if(f.type==="number"){inp.min="1";inp.max="20";inp.inputMode="numeric"}
+      if(f.id==="child")inp.autocomplete="off";
+      if(f.type==="date"){const d=new Date();inp.min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}}
+    box.append(inp);
+  }
+  if(f.hint)box.append(el("div",{className:"hint",textContent:f.hint}));
+  return box;
+}
+
+function show(){
+  const key = location.hash.slice(1);
+  cur = PAGES.find(p=>p.key===key) || null;
+  $("home").hidden = !!cur; $("page").hidden = !cur;
+  if(!cur){document.title="나르샤 통합 접수";return}
+  document.title = cur.title+" · 나르샤";
+  $("pTitle").textContent = cur.title; $("pLead").textContent = cur.lead;
+  $("pNote").hidden = !cur.note; $("pNote").textContent = cur.note||"";
+  $("result").style.display="none"; $("err").style.display="none";
+  $("form").hidden = !!cur.times; $("times").innerHTML="";
+  if(cur.times){
+    const ul = el("ul",{className:"times"});
+    for(const [t,n,s,j] of TIMES)ul.append(el("li",{className:j?"j":""},[el("span",{className:"t",textContent:t}),el("span",{className:"n"},[el("b",{textContent:n}),el("small",{textContent:s})])]));
+    $("times").append(ul,el("a",{className:"ghost",href:"#trial",textContent:"체험 수업 신청하기 ›"}));
+  }else{
+    $("form").reset(); $("fields").replaceChildren(...cur.fields.map(field));
+    $("send").disabled=false; $("send").textContent = cur.key==="inquiry"?"문의 보내기":"신청서 보내기";
+  }
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",show); show();
+$("edit").addEventListener("click",()=>{$("result").style.display="none";$("form").hidden=false;$("send").disabled=false;window.scrollTo(0,0)});
+
+function read(){
+  const out = [];
+  for(const f of cur.fields){
+    let v;
+    if(f.type==="chips"){const c=document.querySelector(`input[name="${f.id}"]:checked`);v=c?c.value:""}
+    else v=($("f_"+f.id).value||"").trim();
+    out.push({f,v});
+  }
+  return out;
+}
+function fail(msg,focusId){const e=$("err");e.textContent=msg;e.style.display="block";e.scrollIntoView({block:"center"});if(focusId){const t=$(focusId)||document.querySelector(`input[name="${focusId}"]`);t&&t.focus()}}
+
+$("form").addEventListener("submit",async(ev)=>{
+  ev.preventDefault(); $("err").style.display="none";
+  const vals = read();
+  for(const {f,v} of vals){
+    if(f.req && !v)return fail(`'${f.label}'을(를) ${f.type==="chips"||f.type==="select"?"골라":"적어"} 주세요.`, f.type==="chips"?f.id:"f_"+f.id);
+    if(f.type==="tel"){
+      if(!/^[0-9-]+$/.test(v))return fail("연락처는 숫자와 - 만 적어 주세요.","f_"+f.id);
+      if(!/^01[016789]\d{7,8}$/.test(v.replace(/-/g,"")))return fail("연락처를 010-0000-0000 처럼 적어 주세요.","f_"+f.id);
+    }
+  }
+  if(!$("agree").checked)return fail("개인정보 수집에 동의해 주세요.","agree");
+
+  const now = new Date();
+  const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  const data = {종류:cur.title}; for(const {f,v} of vals)data[f.label]=v; data.시각=stamp;
+
+  let ok=false;
+  if(SEND_URL){
+    $("send").disabled=true; $("send").textContent="보내는 중…";
+    try{await fetch(SEND_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});ok=true}
+    catch(e){$("send").disabled=false;$("send").textContent="다시 보내기";return fail("보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.")}
+  }
+  $("form").hidden=true; $("result").style.display="block";
+  $("rBox").className = "box"+(ok?" ok":"");
+  $("rHead").textContent = ok ? "접수되었어요. 관장님이 곧 연락드릴게요." : "미리보기 화면이에요. 아직 실제로 접수되지는 않아요.";
+  $("rText").textContent = ok ? "남겨 주신 내용은 아래와 같아요." : "실제로 받는 곳을 연결하면 이 내용이 도장으로 전달돼요.";
+  $("sum").replaceChildren(...Object.entries(data).filter(([k,v])=>v).map(([k,v])=>el("li",{},[el("span",{textContent:k}),el("span",{textContent:v})])));
+  window.scrollTo(0,0);
+});
+}
+</script>
+</body>
+</html>

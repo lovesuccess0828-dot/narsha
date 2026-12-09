@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lovesuccess0828-dot.github.io/narsha/sitemap.xml
