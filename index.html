@@ -128,7 +128,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop
 .jfacts small{color:var(--sub);font-size:14px}
 .jump .btn{margin-top:30px}
 /* 특강·행사 */
-.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:52px}
 .day{border-radius:20px;padding:26px 22px;background:#fff;border:1px solid var(--line);position:relative}
 .day b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--teal);font-size:17px}
 .day:nth-child(even) b{background:var(--ptint);color:#B4664A}
@@ -210,7 +209,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px}
 .dock .btn{flex:1;min-height:48px;padding:0 12px}
 /* 부드럽게 올라오기 */
 @media(prefers-reduced-motion:no-preference){.js .fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.js .fade.in{opacity:1;transform:none}}
-@media(max-width:1080px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.events{grid-template-columns:repeat(2,minmax(0,1fr))}.week{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.events{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){.menu{display:none}.mtabs{display:flex}.nav .btn{margin-left:auto}.hero .wrap,.tt .wrap,.jump .wrap,.cta .wrap,.faqwrap,.head,.people,.where{grid-template-columns:minmax(0,1fr)}.tt .side{position:static}.photos{height:clamp(340px,80vw,520px)}}
 @media(max-width:600px){.dock{display:flex}.dock .btn{font-size:15px;padding:0 6px;white-space:nowrap}.float{display:none}.nav .btn{display:none}.band{padding:64px 18px}
  .hero{padding-top:44px}.hero .kicker{font-size:13px;letter-spacing:0}.hero .kicker::before,.hero .kicker .loc{display:none}.hero .lead{font-size:16.5px}.btns .btn{flex:1 1 100%}
@@ -219,7 +218,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px}
  .grid{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:40px}
  .rows{padding:4px 20px;border-radius:24px}.rows li{grid-template-columns:5.2em minmax(0,1fr);gap:4px 12px;padding:16px 0}.rows time{font-size:30px;grid-row:span 2}.rows .pill{justify-self:start}
 .jfacts{grid-template-columns:minmax(0,1fr)}
- .week{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.week .day:last-child{grid-column:span 2}.day{padding:20px 18px}
+ .day{padding:20px 18px}
  .events{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.ev .ph{aspect-ratio:3/4;border-radius:20px}.ev h4{font-size:16px;margin-top:12px}.ev p{font-size:14px}
  .sub2{flex-direction:column;gap:4px;margin-top:64px}
  .steps{grid-template-columns:minmax(0,1fr)}.step{padding:28px 24px}.step .n{font-size:46px}
@@ -233,9 +232,9 @@ footer b{color:var(--ink);display:block;margin-bottom:6px}
 <body>
 <header><nav class="nav" aria-label="주 메뉴">
  <a class="logo" href="#top"><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c4-1.2 7-1.2 9 .8s5 2 9 0" stroke="#F4B7A0" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="8.5" r="2.8" fill="#fff"/></svg></i><span>나르샤 태권도장<small class="sub">&amp; 점핑클럽 음악 줄넘기</small></span></a>
- <div class="menu"><a href="#about">도장 소개</a><a href="#people">관장님·선생님</a><a href="#time">수업 시간</a><a href="#jump">점핑클럽</a><a href="#special">특강·행사</a><a href="#faq">질문</a><a href="#where">오시는 길</a></div>
+ <div class="menu"><a href="#about">도장 소개</a><a href="#people">관장님·선생님</a><a href="#time">수업 시간</a><a href="#jump">점핑클럽</a><a href="#special">방학·행사</a><a href="#faq">질문</a><a href="#where">오시는 길</a></div>
  <a class="btn main" href="#apply">체험 신청</a>
-</nav><div class="mtabs"><a href="#about">도장 소개</a><a href="#people">관장님·선생님</a><a href="#time">수업 시간</a><a href="#jump">점핑클럽</a><a href="#special">특강·행사</a><a href="#faq">질문</a><a href="#where">오시는 길</a></div></header>
+</nav><div class="mtabs"><a href="#about">도장 소개</a><a href="#people">관장님·선생님</a><a href="#time">수업 시간</a><a href="#jump">점핑클럽</a><a href="#special">방학·행사</a><a href="#faq">질문</a><a href="#where">오시는 길</a></div></header>
 
 <main>
 <section class="hero band" id="top"><div class="wrap">
@@ -305,10 +304,9 @@ footer b{color:var(--ink);display:block;margin-bottom:6px}
 
 <section class="band" id="special"><div class="wrap">
  <div class="head fade">
-  <div><p class="kicker">방학 특강 · 도장 행사</p><h2>방학엔 요일마다 다른 특강</h2></div>
-  <p class="lead">방학 동안 오전 특강을 요일별로 고정해 운영해요. 아이가 좋아하는 요일만 골라 들을 수도 있습니다. (겨울방학 초등 특강 예시)</p>
+  <div><p class="kicker">방학 수업 · 도장 행사</p><h2>방학에도 평소 시간 그대로 수업해요</h2></div>
+  <p class="lead">이번 방학에는 특강을 따로 진행하지 않아요. 정규 수업은 평소처럼 매시 10분에 시작해요. 하루 행사는 날짜와 내용이 정해지면 안내해 드릴게요.</p>
  </div>
- <div class="week fade" id="week"></div>
  <div class="sub2 fade"><h3>함께 만드는 도장 행사</h3><span>나르샤 아이들의 실제 행사 사진이에요</span></div>
  <div class="events fade" id="events"></div>
 </div></section>
@@ -351,12 +349,12 @@ footer b{color:var(--ink);display:block;margin-bottom:6px}
  </div>
  <form id="f" novalidate class="fade">
   <label>아이 학년<select id="grade" required><option value="">골라 주세요</option><option>유치부 (6~7세)</option><option>초등 1~2학년</option><option>초등 3~4학년</option><option>초등 5~6학년</option></select></label>
-  <div><p class="flabel">궁금한 내용</p><div class="chips"><label><input type="checkbox" value="태권도">태권도</label><label><input type="checkbox" value="점핑클럽">점핑클럽</label><label><input type="checkbox" value="방학 특강">방학 특강</label><label><input type="checkbox" value="도장차 이용">도장차 이용</label></div></div>
+  <div><p class="flabel">궁금한 내용</p><div class="chips"><label><input type="checkbox" value="태권도">태권도</label><label><input type="checkbox" value="점핑클럽">점핑클럽</label><label><input type="checkbox" value="방학 수업·행사">방학 수업·행사</label><label><input type="checkbox" value="도장차 이용">도장차 이용</label></div></div>
   <label>연락받을 번호<input id="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" required></label>
   <button class="btn main" type="submit">상담 신청하기</button>
   <p class="ok" id="ok" role="status"></p>
   <label class="small" style="display:flex;gap:8px;align-items:center;font-weight:500"><input id="agree" type="checkbox" style="width:18px;height:18px;min-height:0;accent-color:var(--teal)">연락을 위해 학년과 번호를 받는 것에 동의해요</label>
-  <p class="small">방학 특강 · 점핑클럽 · 행사 신청은 <a href="apply.html" style="color:var(--teal);font-weight:700">통합 접수 페이지</a>에서 할 수 있어요.</p>
+  <p class="small">점핑클럽 · 행사 신청은 <a href="apply.html" style="color:var(--teal);font-weight:700">통합 접수 페이지</a>에서 할 수 있어요.</p>
  </form>
 </div></section>
 </main>
@@ -364,7 +362,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px}
 <footer><div class="wrap">
  <div><b>나르샤 태권도장 &amp; 점핑클럽 음악 줄넘기</b>대구시 동구 메디밸리로 19, 대동타워 7층<br>전화 053-961-7277</div>
  <div><b>수업</b>정규 14:10 · 15:10 · 16:10 · 18:10 · 20:10<br>점핑클럽 17:10 · 19:10</div>
- <div><b>더 보기</b><a href="https://map.naver.com/p/entry/place/1132249671" target="_blank" rel="noopener">네이버 플레이스</a> · <a href="https://blog.naver.com/lovesuccess7" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.instagram.com/narsha7899/" target="_blank" rel="noopener">인스타그램</a> · <a href="https://pf.kakao.com/_ELyxmX" target="_blank" rel="noopener">카카오톡 채널</a><br><a href="apply.html">특강 · 점핑 · 행사 통합 접수</a></div>
+ <div><b>더 보기</b><a href="https://map.naver.com/p/entry/place/1132249671" target="_blank" rel="noopener">네이버 플레이스</a> · <a href="https://blog.naver.com/lovesuccess7" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.instagram.com/narsha7899/" target="_blank" rel="noopener">인스타그램</a> · <a href="https://pf.kakao.com/_ELyxmX" target="_blank" rel="noopener">카카오톡 채널</a><br><a href="apply.html">체험 · 점핑 · 행사 통합 접수</a></div>
 </div></footer>
 
 <a class="btn talk float" href="https://pf.kakao.com/_ELyxmX/chat" target="_blank" rel="noopener" aria-label="카톡 상담, 카카오톡 채널 채팅이 새 창으로 열려요"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C6.8 4 2.6 7.2 2.6 11.2c0 2.6 1.8 4.9 4.4 6.1l-.9 3.3c-.1.3.2.5.5.4l4-2.6c.5 0 .9.1 1.4.1 5.2 0 9.4-3.2 9.4-7.3S17.2 4 12 4z" fill="currentColor"/></svg>카톡 상담</a>
@@ -384,8 +382,6 @@ const rows=[['14:10','1부','태권도',''],['15:10','2부','태권도',''],['16
 document.getElementById('rows').innerHTML=rows.map(([t,n,c,j])=>`<li class="${j?'jump':''}"><time>${t}</time><span><b>${n}</b> <span class="who">· 50분</span></span><span class="pill">${c}</span></li>`).join('');
 const lv=[['7급','흰줄','#ffffff'],['6급','노랑줄','#F2D14B'],['5급','초록줄','#3FA765'],['4급','파랑줄','#3A72D8'],['3급','주황줄','#EE8B2F'],['2급','갈색줄','#7A4A26'],['1급','빨강줄','#D9262E']];
 document.getElementById('levels').innerHTML=lv.map(([g,n,c])=>`<div><span style="background:${c}"></span>${g}<small>${n}</small></div>`).join('');
-const wk=[['월','음악 줄넘기','박자에 맞춰 뛰기'],['화','닌자 장애물 코스','넘고, 기고, 매달리기'],['수','피구 리그','팀으로 함께 뛰기'],['목','텀블링 · 옆돌기','매트 위 몸 쓰기'],['금','줄넘기 급수 인증','한 주의 도전 확인']];
-document.getElementById('week').innerHTML=wk.map(([d,t,s])=>`<div class="day"><b>${d}</b><p>${t}</p><small>${s}</small></div>`).join('');
 const evimg=['ev1','ev2','ev3','ev4'],evalt=['가족과 함께하는 공개 수업','금메달과 상장을 든 노란 도복의 아이','분수대에서 물총 놀이하는 여름 나들이','태권도 대회를 마치고 함께 찍은 단체 사진'];
 const ev=[['공개심사','가족이 함께 보는 심사. 아이가 그동안 익힌 것을 부모님 앞에서 보여 드려요.'],['왕대회','줄넘기·발차기 같은 종목으로 함께 겨루는 도장 안 대회예요.'],['계절 나들이','봄엔 꽃길, 여름엔 물놀이, 겨울엔 눈썰매장과 스케이트장. 도장차를 타고 함께 떠나요.'],['겨루기 대회','연습한 겨루기를 실제 경기에서 해 보는 날이에요.']];
 document.getElementById('events').innerHTML=ev.map(([t,d],i)=>`<div class="ev"><figure class="ph has" style="margin:0"><img src="photos/${evimg[i]}.jpg" alt="${evalt[i]}" loading="lazy"></figure><h4>${t}</h4><p>${d}</p></div>`).join('');
