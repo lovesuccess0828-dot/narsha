@@ -133,6 +133,7 @@ footer .en{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.14em;co
 <footer><p class="en">NARSHA TAEKWONDO</p>나르샤 태권도장 &amp; 점핑클럽 음악 줄넘기<br>관장님과 선생님이 직접 확인하고 연락드려요</footer>
 </div>
 
+<script src="submit.js"></script>
 <script>
 {
 // 신청서를 받을 곳(구글 시트 웹앱 주소)을 여기에 넣으면 실제로 접수됩니다. 비어 있으면 미리보기로만 동작해요.
@@ -187,7 +188,7 @@ for(const p of PAGES){
   $("menu").append(a);
 }
 
-let cur = null;
+let cur = null, view = 0; // view: 보내는 동안 다른 신청서로 옮겼는지 확인용
 function field(f){
   const box = el("div",{className:"f"});
   const req = f.req ? el("span",{className:"req",textContent:"(필수)"}) : "";
@@ -215,6 +216,7 @@ function field(f){
 }
 
 function show(){
+  view++;
   const key = location.hash.slice(1);
   cur = PAGES.find(p=>p.key===key) || null;
   $("home").hidden = !!cur; $("page").hidden = !cur;
@@ -235,7 +237,7 @@ function show(){
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",show); show();
-$("edit").addEventListener("click",()=>{$("result").style.display="none";$("form").hidden=false;$("send").disabled=false;window.scrollTo(0,0)});
+$("edit").addEventListener("click",()=>{$("result").style.display="none";$("form").hidden=false;$("send").disabled=false;$("send").textContent="다시 보내기";window.scrollTo(0,0)});
 
 function read(){
   const out = [];
@@ -248,6 +250,17 @@ function read(){
   return out;
 }
 function fail(msg,focusId){const e=$("err");e.textContent=msg;e.style.display="block";e.scrollIntoView({block:"center"});if(focusId){const t=$(focusId)||document.querySelector(`input[name="${focusId}"]`);t&&t.focus()}}
+
+// 저장을 확인하지 못했을 때: 다시 보내기와 카톡·전화 안내
+function notSaved(r,title){
+  const e=$("err");
+  e.replaceChildren(
+    r==="failed" ? `${title}, 접수되지 않았어요. 다시 보내기를 눌러 주세요.` : `${title}, 접수됐는지 확인하지 못했어요. 인터넷 연결을 보고 다시 보내기를 눌러 주세요.`,
+    el("br"),"계속 안 되면 ",
+    el("a",{href:"https://pf.kakao.com/_ELyxmX/chat",target:"_blank",rel:"noopener",textContent:"카톡 상담"}),"이나 ",
+    el("a",{href:"tel:0539617277",style:"white-space:nowrap",textContent:"전화 053-961-7277"}),"로 연락 주세요.");
+  e.style.display="block";e.scrollIntoView({block:"center"});
+}
 
 $("form").addEventListener("submit",async(ev)=>{
   ev.preventDefault(); $("err").style.display="none";
@@ -268,12 +281,17 @@ $("form").addEventListener("submit",async(ev)=>{
   let ok=false;
   if(SEND_URL){
     $("send").disabled=true; $("send").textContent="보내는 중…";
-    try{await fetch(SEND_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(data)});ok=true}
-    catch(e){$("send").disabled=false;$("send").textContent="다시 보내기";return fail("보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.")}
+    const sentView=view, title=cur.title, r=window.narshaSubmit?await narshaSubmit(SEND_URL,data):"failed";
+    if(sentView!==view){ // 보내는 동안 다른 화면으로 옮긴 경우: 저장 확인이 안 됐을 때만 알림
+      if(r!=="saved")alert(`${title}, 접수를 확인하지 못했어요. 다시 신청해 주시거나 카톡 상담, 전화 053-961-7277로 연락 주세요.`);
+      return;
+    }
+    if(r!=="saved"){$("send").disabled=false;$("send").textContent="다시 보내기";return notSaved(r,title)}
+    ok=true;
   }
   $("form").hidden=true; $("result").style.display="block";
   $("rBox").className = "box"+(ok?" ok":"");
-  $("rHead").textContent = ok ? "접수되었어요. 관장님이 곧 연락드릴게요." : "미리보기 화면이에요. 아직 실제로 접수되지는 않아요.";
+  $("rHead").textContent = ok ? `${cur.title}, 접수되었어요. 관장님이 곧 연락드릴게요.` : "미리보기 화면이에요. 아직 실제로 접수되지는 않아요.";
   $("rText").textContent = ok ? "남겨 주신 내용은 아래와 같아요." : "실제로 받는 곳을 연결하면 이 내용이 도장으로 전달돼요.";
   $("sum").replaceChildren(...Object.entries(data).filter(([k,v])=>v).map(([k,v])=>el("li",{},[el("span",{textContent:k}),el("span",{textContent:v})])));
   window.scrollTo(0,0);
