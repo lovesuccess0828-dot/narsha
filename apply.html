@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나르샤 통합 접수</title>
-<meta name="claude:search" content="태권도장 학부모용 통합 접수 페이지. 상담 문의, 체험 수업, 방학 특강, 점핑클럽, 행사 참가를 버튼으로 골라 신청서를 작성하고 수업 시간표를 본다. 세이지 초록과 복숭앗빛 피치, 얇은 금색 선, 수업 사진이 들어간 밝고 차분한 모바일 화면으로, 접수 창구나 신청서 모음 같은 페이지.">
+<meta name="claude:search" content="태권도장 학부모용 통합 접수 페이지. 상담 문의, 체험 수업, 점핑클럽, 행사 참가를 버튼으로 골라 신청서를 작성하고 수업 시간표를 본다. 세이지 초록과 복숭앗빛 피치, 얇은 금색 선, 수업 사진이 들어간 밝고 차분한 모바일 화면으로, 접수 창구나 신청서 모음 같은 페이지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
 /* VOICE: 홈페이지 E안 '봄 정원'과 같은 말투 — 밝고 차분하게, 학부모께 정중히
@@ -95,7 +95,7 @@ footer .en{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.14em;co
 <section class="view" id="home">
   <p class="kicker">온라인 접수</p>
   <h1>무엇을 <em>도와드릴까요?</em></h1>
-  <p class="intro">상담, 체험 수업, 특강과 행사 신청을 한곳에서 받아요. 관장님과 선생님이 직접 확인하고 연락드려요.</p>
+  <p class="intro">상담, 체험 수업, 점핑클럽과 행사 신청을 한곳에서 받아요. 관장님과 선생님이 직접 확인하고 연락드려요.</p>
   <div class="photos">
     <figure class="ph tall"><img src="photos/tall.jpg" alt="벚꽃 앞에서 웃는 아이" style="object-position:50% 35%"><figcaption>봄 나들이</figcaption></figure>
     <figure class="ph"><img src="photos/a_jump.jpg" alt="줄넘기하는 아이" style="object-position:50% 30%"><figcaption>줄넘기 수업</figcaption></figure>
@@ -155,14 +155,8 @@ const PAGES = [
    fields:[name,grade,phone,
     {id:"class",label:"원하는 반",type:"chips",req:true,opts:["1부 14:10","2부 15:10","3부 16:10","4부 18:10","5부 20:10","점핑클럽 17:10","점핑클럽 19:10"]},
     {id:"date",label:"체험 희망 날짜",type:"date",hint:"확인 후 날짜를 정해 연락드려요."},car,memo("하고 싶은 말")]},
-  {key:"winter",title:"겨울·봄방학 특강 신청",desc:"요일마다 다른 수업 · 원하는 요일만 선택",
-   lead:"원하는 요일만 골라 들을 수 있어요. 수업마다 정원 10명이고, 차량은 초등부만 운행해요. 수련비는 상담 때 안내드려요.",
-   note:"겨울 12/28(월)~1/22(금), 12/31·1/1 쉼 · 봄 2/15(월)~2/26(금) · 마감 12/15(화)",
-   fields:[name,grade,phone,
-    {id:"class",label:"반 선택 (한 반만)",type:"chips",req:true,opts:["초등부 10:00~10:50","초등부 11:30~12:20","유치부 13:10~14:00"]},
-    {id:"term",label:"참여 기간",type:"chips",req:true,opts:["겨울만","봄만","겨울·봄 모두"]},
-    {id:"days",label:"듣고 싶은 요일",type:"text",req:true,ph:"예) 월·수·금"},
-    {id:"member",label:"재원 여부",type:"chips",req:true,opts:["지금 다니고 있어요","새로 와요"]},{...car,label:"차량 (초등반만 운행)"},memo("하고 싶은 말")]},
+  {key:"winter",title:"이번 방학특강은 진행하지 않아요",hidden:true,info:true,
+   lead:"정규 수업은 방학에도 평소처럼 매시 10분에 시작해요. 하루 행사는 날짜와 내용이 정해지면 안내해 드릴게요. 궁금한 점은 상담 문의에 남겨 주세요."},
   {key:"jumping",title:"점핑클럽 신청",desc:"음악에 맞춰 뛰는 줄넘기 수업",
    lead:"음악에 맞춰 뛰는 줄넘기 수업이에요. 수련비는 상담 때 안내드려요.",
    fields:[name,grade,phone,
@@ -182,7 +176,8 @@ const el = (tag,props={},kids=[])=>{const e=document.createElement(tag);Object.a
 
 // 메뉴 그리기
 for(const p of PAGES){
-  if(p.key==="winter")$("menu").append(el("div",{className:"gap"}));
+  if(p.hidden)continue;
+  if(p.key==="jumping")$("menu").append(el("div",{className:"gap"}));
   const a = el("a",{href:"#"+p.key,className:"mbtn"+(p.main?" main":"")});
   a.append(el("span",{},[el("b",{textContent:p.title}),el("small",{textContent:p.desc})]),el("span",{className:"go",textContent:"›"}));
   $("menu").append(a);
@@ -225,8 +220,10 @@ function show(){
   $("pTitle").textContent = cur.title; $("pLead").textContent = cur.lead;
   $("pNote").hidden = !cur.note; $("pNote").textContent = cur.note||"";
   $("result").style.display="none"; $("err").style.display="none";
-  $("form").hidden = !!cur.times; $("times").innerHTML="";
-  if(cur.times){
+  $("form").hidden = !!(cur.times||cur.info); $("times").innerHTML="";
+  if(cur.info){
+    $("times").append(el("a",{className:"ghost",href:"#inquiry",textContent:"상담 문의하기 ›"}));
+  }else if(cur.times){
     const ul = el("ul",{className:"times"});
     for(const [t,n,s,j] of TIMES)ul.append(el("li",{className:j?"j":""},[el("span",{className:"t",textContent:t}),el("span",{className:"n"},[el("b",{textContent:n}),el("small",{textContent:s})])]));
     $("times").append(ul,el("a",{className:"ghost",href:"#trial",textContent:"체험 수업 신청하기 ›"}));
