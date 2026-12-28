@@ -162,9 +162,9 @@ const PAGES = [
    fields:[name,grade,phone,
     {id:"freq",label:"주 몇 회",type:"chips",req:true,opts:["주 2·3회","주 4·5회"]},
     {id:"time",label:"시간",type:"chips",req:true,opts:["17:10","19:10"]},{id:"member",label:"재원 여부",type:"chips",opts:["태권도 다니고 있어요","새로 와요"]},car,memo("하고 싶은 말")]},
-  {key:"event",title:"행사 참가 신청",desc:"공개심사, 대회, 파티 참가",
+  {key:"event",title:"행사 참가 신청",desc:"대회, 파티 참가",
    lead:"참가하실 행사와 오시는 가족 수를 알려 주세요.",
-   fields:[{id:"eventName",label:"행사",type:"chips",req:true,opts:["12월 가족 행복 공개심사","왕대회","크리스마스 파티","기타"]},
+   fields:[{id:"eventName",label:"행사",type:"chips",req:true,opts:["왕대회","크리스마스 파티","기타"]},
     name,grade,{id:"people",label:"함께 오는 가족 수 (아이 빼고)",type:"number",ph:"예) 2"},phone,memo("하고 싶은 말")]},
   {key:"timetable",title:"수업 시간표",desc:"정규반·점핑클럽 시작 시각",
    lead:"모든 수업은 매시 10분에 시작해요. 학교 끝나고 바로 올 수 있어요.",times:true}
