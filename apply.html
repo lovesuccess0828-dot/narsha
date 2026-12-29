@@ -147,6 +147,12 @@ const car = {id:"car",label:"차량",type:"chips",opts:["타고 싶어요","안 
 const memo = (l)=>({id:"memo",label:l,type:"area",ph:"편하게 적어 주세요."});
 
 const PAGES = [
+  {key:"saessak",title:"새싹 1학년 신청",desc:"예비초등 적응 프로그램 · 토요일 오전 10시~12시",main:true,
+   lead:"2027년에 초등학교에 가는 아이들이 학교생활을 미리 연습해요. 태권도가 처음이어도 괜찮아요.",
+   note:"토요일 오전 10시~12시 · 1월 23일, 1월 30일, 2월 13일, 2월 20일, 2월 27일 · 간식비 1만 원 (5회)",
+   fields:[name,phone,
+    {id:"days",label:"오실 수 있는 날",type:"chips",req:true,opts:["다섯 번 모두","못 오는 날이 있어요"]},
+    memo("못 오는 날, 못 먹는 음식, 궁금한 점")]},
   {key:"inquiry",title:"상담 문의",desc:"수련·등록, 수련비, 차량 등 궁금한 점",main:true,
    lead:"궁금하신 내용을 남겨 주시면 확인하고 바로 연락드릴게요.",
    fields:[{id:"kind",label:"문의 종류",type:"chips",opts:["수련·등록","수련비·결제","차량","기타"],req:true},name,grade,phone,{...memo("문의 내용"),req:true}]},
